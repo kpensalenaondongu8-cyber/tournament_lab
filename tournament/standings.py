@@ -2,7 +2,7 @@ import json
 
 def calculate_standings():
     
-    with open("tournament.json", "r", encoding="utf-8") as file:
+    with open("tournament.json", "r") as file:
             data = json.load(file)
 
     teams_list = data.get("teams")
@@ -62,7 +62,8 @@ def calculate_standings():
         
         team_entry = {"name": team_name, **stats}
         ranked_table.append(team_entry)
-
+        
+    ranked_table.sort(key=lambda x: x["name"])
     ranked_table.sort(key=lambda x: (x["PTS"], x["GD"], x["GF"]), reverse=True)
 
     return ranked_table
